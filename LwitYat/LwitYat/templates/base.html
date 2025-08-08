@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Lwit Yat{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+    {% block head %}{% endblock %}
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Sticky Navbar -->
+    <nav class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-2">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-xl text-green-700 tracking-tight">Lwit Yat</span>
+            </div>
+            <div class="flex-1 mx-4">
+                <form action="/" method="get" class="w-full">
+                    <input type="text" name="search" placeholder="Search products..." class="w-full rounded-md border border-gray-300 px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-green-400" value="{{ search|default('') }}">
+                </form>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="{{ url_for('cart') }}" class="relative">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.35 2.7A1 1 0 007.5 17h9a1 1 0 00.85-1.53L17 13M7 13V6a1 1 0 011-1h5a1 1 0 011 1v7" /></svg>
+                    {% if session.get('cart') %}
+                        {% set cart_count = session.get('cart', {}).values() | sum %}
+                        {% if cart_count > 0 %}
+                            <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">{{ cart_count }}</span>
+                        {% endif %}
+                    {% endif %}
+                </a>
+                <!-- Hamburger for mobile -->
+                <button class="md:hidden focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+    {% block hero %}{% endblock %}
+    <main class="max-w-7xl mx-auto px-4 py-6">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="bg-gray-50 border-t border-gray-200 py-6 mt-12 text-center text-xs text-gray-500">
+        <div class="max-w-7xl mx-auto">
+            <p>&copy; {{ 2025 }} Lwit Yat. All rights reserved. Cannabis products are for adults 21+ only. Please consume responsibly.</p>
+            <div class="mt-2 flex justify-center gap-4">
+                <a href="#" class="hover:underline">Terms</a>
+                <a href="#" class="hover:underline">Privacy</a>
+                <a href="#" class="hover:underline">Contact</a>
+            </div>
+        </div>
+    </footer>
+    {% block scripts %}{% endblock %}
+</body>
+</html> 
